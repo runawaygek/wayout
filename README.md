@@ -15,7 +15,8 @@ If no domain is specified, the image uses the default config values and the
 default certificate generated during image build.
 
 At startup the container also writes `/etc/sbox/client.json` and prints a
-template client profile to stdout with placeholders for the client-only fields.
+client profile to stdout. The `name`, `password`, and `tls.server_name` fields
+are filled in; `server`, `server_port`, and `tag` remain as placeholders.
 
 ## Run
 

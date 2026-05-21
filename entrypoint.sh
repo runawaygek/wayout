@@ -26,11 +26,11 @@ envsubst '${ANYTLS_USER} ${ANYTLS_PASSWORD} ${ANYTLS_DOMAIN}' \
 
 cat > /etc/sbox/client.json <<EOF
 {
-  "detour": "<detour>",
+  "name": "${ANYTLS_USER}",
+  "password": "${ANYTLS_PASSWORD}",
   "idle_session_check_interval": "30s",
   "idle_session_timeout": "30s",
   "min_idle_session": 0,
-  "password": "<password>",
   "server": "<server>",
   "server_port": <port>,
   "tag": "<tag>",
