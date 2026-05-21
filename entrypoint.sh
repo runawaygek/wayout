@@ -9,7 +9,10 @@ if [[ -n "${ANYTLS_DOMAIN:-}" || -n "${DOMAIN:-}" ]]; then
 fi
 
 export ANYTLS_USER="${ANYTLS_USER:-${ANYTLS_USERNAME:-ninja}}"
-export ANYTLS_PASSWORD="${ANYTLS_PASSWORD:-6ZyiMlhAZnVja2dmdw==}"
+if [[ -z "${ANYTLS_PASSWORD:-}" ]]; then
+  ANYTLS_PASSWORD="$(openssl rand -hex 16)"
+fi
+export ANYTLS_PASSWORD
 export ANYTLS_DOMAIN="${ANYTLS_DOMAIN:-${DOMAIN:-${DEFAULT_DOMAIN}}}"
 KEY_PATH="/etc/sbox/key.pem"
 CERT_PATH="/etc/sbox/cert.pem"
@@ -24,8 +27,10 @@ envsubst '${ANYTLS_USER} ${ANYTLS_PASSWORD} ${ANYTLS_DOMAIN}' \
   < /etc/sbox/config.json.tpl \
   > /etc/sbox/config.json
 
-cat > /etc/sbox/client.json <<EOF
+echo "Generated sing-box client profile:"
+cat <<EOF
 {
+  "name": "${ANYTLS_USER}",
   "password": "${ANYTLS_PASSWORD}",
   "idle_session_check_interval": "30s",
   "idle_session_timeout": "30s",
@@ -49,8 +54,5 @@ cat > /etc/sbox/client.json <<EOF
   "type": "anytls"
 }
 EOF
-
-echo "Generated sing-box client profile:"
-cat /etc/sbox/client.json
 
 exec sbox run -C /etc/sbox

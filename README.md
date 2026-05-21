@@ -8,15 +8,15 @@ server.
 | Variable | Default | Description |
 | --- | --- | --- |
 | `ANYTLS_USER` | `ninja` | anytls username. `ANYTLS_USERNAME` is also accepted. |
-| `ANYTLS_PASSWORD` | `6ZyiMlhAZnVja2dmdw==` | anytls password. |
+| `ANYTLS_PASSWORD` | random | anytls password. If unset, a random password is generated at startup. |
 | `ANYTLS_DOMAIN` | `oss-us-east-1.aliyuncs.com` | TLS server name. If set, a self-signed certificate is generated at startup. |
 
 If no domain is specified, the image uses the default config values and the
 default certificate generated during image build.
 
-At startup the container also writes `/etc/sbox/client.json` and prints a
-client profile to stdout. The `name`, `password`, and `tls.server_name` fields
-are filled in; `server`, `server_port`, and `tag` remain as placeholders.
+At startup the container prints a client profile to stdout. The `name`,
+`password`, and `tls.server_name` fields are filled in; `server`,
+`server_port`, and `tag` remain as placeholders.
 
 ## Run
 
