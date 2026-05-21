@@ -10,15 +10,12 @@ server.
 | `ANYTLS_USER` | `ninja` | anytls username. `ANYTLS_USERNAME` is also accepted. |
 | `ANYTLS_PASSWORD` | `6ZyiMlhAZnVja2dmdw==` | anytls password. |
 | `ANYTLS_DOMAIN` | `oss-us-east-1.aliyuncs.com` | TLS server name. If set, a self-signed certificate is generated at startup. |
-| `ANYTLS_CLIENT_SERVER` | same as `ANYTLS_DOMAIN` | Server address used in the generated client profile. |
-| `ANYTLS_CLIENT_SERVER_PORT` | `443` | Server port used in the generated client profile. |
-| `ANYTLS_CLIENT_TAG` | `ANYTLS` | `detour` name in the generated client profile. |
 
 If no domain is specified, the image uses the default config values and the
 default certificate generated during image build.
 
-At startup the container also writes `/etc/sbox/client.json` and prints the
-client profile to stdout.
+At startup the container also writes `/etc/sbox/client.json` and prints a
+template client profile to stdout with placeholders for the client-only fields.
 
 ## Run
 
