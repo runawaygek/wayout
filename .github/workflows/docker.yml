@@ -49,7 +49,6 @@ jobs:
           tags: |
             type=ref,event=branch
             type=ref,event=tag
-            type=sha,prefix=sha-
             type=raw,value=latest,enable={{is_default_branch}}
 
       - name: Build and push
@@ -60,22 +59,3 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-
-      - name: Make GHCR package public
-        if: github.event_name != 'pull_request'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          IMAGE_NAME_LC: ${{ env.IMAGE_NAME_LC }}
-          OWNER: ${{ github.repository_owner }}
-        run: |
-          PACKAGE_NAME="${IMAGE_NAME_LC#*/}"
-          gh api \
-            --method PATCH \
-            -H "Accept: application/vnd.github+json" \
-            "/user/packages/container/${PACKAGE_NAME}/visibility" \
-            -f visibility=public || \
-          gh api \
-            --method PATCH \
-            -H "Accept: application/vnd.github+json" \
-            "/orgs/${OWNER}/packages/container/${PACKAGE_NAME}/visibility" \
-            -f visibility=public
